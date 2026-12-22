@@ -1,7 +1,7 @@
 # egfrref
 
 [![tests](https://github.com/Decadentry/egfrref/actions/workflows/tests.yml/badge.svg)](https://github.com/Decadentry/egfrref/actions/workflows/tests.yml)
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.XXXXXXX.svg)](https://doi.org/10.5281/zenodo.XXXXXXX)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25542212.svg)](https://doi.org/10.5281/zenodo.25542212)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Python 3.10-3.12](https://img.shields.io/badge/python-3.10--3.12-blue.svg)](pyproject.toml)
 
@@ -206,7 +206,8 @@ on demand and not redistributed here.
 ## How to cite
 
 Boustani Hezarani H. egfrref: open eGFR reference percentiles from NHANES (v1.0.0). Decadentry; 2026.
-doi:10.5281/zenodo.XXXXXXX. Please also cite Astley et al. 2026 (above). See `CITATION.cff`.
+doi:10.5281/zenodo.25542212. Technical note: doi:[10.5281/zenodo.25542228](https://doi.org/10.5281/zenodo.25542228)
+(PDF also in `docs/technical_note.pdf`). Please also cite Astley et al. 2026 (above). See `CITATION.cff`.
 
 ## Acknowledgement
 
