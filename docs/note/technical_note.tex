@@ -1,0 +1,81 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{amsmath}
+\usepackage[hidelinks]{hyperref}
+\usepackage{natbib}
+\setcitestyle{numbers,square}
+\setlength{\parskip}{3pt}
+
+\title{\textbf{egfrref}: open, survey-weighted eGFR reference percentiles from NHANES and a calibration check of published US reference values\\[2pt]\large Technical note, software version 1.0.0}
+\author{Hossein Boustani Hezarani\\ \small Decadentry \quad ORCID \href{https://orcid.org/0009-0007-8481-0498}{0009-0007-8481-0498}}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent Age- and sex-specific reference values of estimated glomerular filtration rate (eGFR) have been proposed as an alternative to a single threshold. Astley et al.\ (2026) published US reference values from healthy adults in the National Health and Nutrition Examination Survey (NHANES) using the EKFC equation. We built \texttt{egfrref}, an open, tested Python package with EKFC and CKD-EPI 2021 equations, an NHANES 2001--March 2020 loader with the paper's 14 health criteria, and survey-weighted reference curves (a normal location-scale model and spline quantile regression; LMS/BCCG for comparison only), and used it to re-analyse the US values independently. Our healthy sample had 9,613 adults (paper 9,485). A weighted normal model reproduced the published table within a mean absolute difference of 0.69 (men) and 0.96 (women) ml/min/1.73\,m$^2$ across 91 table cells per sex. Out of fold, however, 4.5\% of healthy men and 4.3\% of healthy women fell below that model's 2.5th percentile and about 41\% below its median; the published table itself showed the same pattern in our sample (4.56\% and 4.22\% below the 2.5th percentile). Weighted quantile regression was calibrated overall (2.6--2.7\% below the 2.5th percentile) but less stable in the oldest ages and over time. Among all adults aged 60--79, the share below the 2.5th percentile was 12.3\% (normal) versus 10.1\% (men) and 6.2\% (women) with quantile regression. The software is for research and education only; it is not a medical device.
+\end{abstract}
+
+\section{Background}
+Chronic kidney disease is defined by eGFR below 60 ml/min/1.73\,m$^2$ regardless of age \citep{kdigo2024}, although eGFR declines with age in healthy people; age-adapted thresholds have been proposed \citep{delanaye2019}. Astley et al.\ \citep{astley2026} derived eGFR reference values for healthy US adults from NHANES with the European Kidney Function Consortium (EKFC) equation \citep{pottel2021} using a US population Q, and found them close to European values. Their data are not shared and no code is referenced. Reference curves depend on the sample definition, the eGFR equation, the distribution model and the survey design, so an open re-analysis on the public NHANES files is useful.
+
+\section{Methods}
+\textbf{Data.} Nine NHANES cycles (2001--2002 to 2017--March 2020) were downloaded from the National Center for Health Statistics (public domain). Examined adults aged 20--79 with serum creatinine were eligible (44,591). Health status followed the 14 criteria of the source paper (no history or presence of myocardial infarction, angina, heart failure, coronary heart disease, hypertension, stroke, cancer, diabetes, kidney disease; BMI $\le$30\,kg/m$^2$; never smoked; urine albumin-to-creatinine ratio $\le$30\,mg/g; no lipid-lowering drugs or cardiac glycosides; no ACE inhibitors or ARBs), mapped by us to NHANES questionnaire, examination, laboratory and prescription variables. People with three or more criteria not collected were excluded, as in the paper. Weights were the MEC examination weights rescaled by cycle length (2 years; 3.2 years for 2017--March 2020). Serum creatinine for 2005--2006 was recalibrated to the IDMS-traceable standard as recommended by NCHS ($-0.016+0.978\times$ value); the 2001--2002 standardised variable was used.
+
+\textbf{Equations.} EKFC: $107.3\,(S_{cr}/Q)^{\alpha}\,0.990^{\max(\mathrm{age}-40,0)}$ with $\alpha=-0.322$ if $S_{cr}/Q<1$ and $-1.132$ otherwise; adult Q 0.97/0.73\,mg/dL (US) or 0.90/0.70\,mg/dL (Europe), and the published Q polynomials up to age 25. CKD-EPI 2021 race-free creatinine equation \citep{inker2021}. Both were checked against hand calculations.
+
+\textbf{Reference models.} (i) A normal model with age-varying mean and log-SD (restricted cubic splines, 5 and 3 knots), i.e.\ LMS with the Box-Cox power fixed at 1; (ii) LMS/BCCG \citep{cole1992,rigby2005} with a constant Box-Cox power; (iii) weighted linear-programming quantile regression \citep{koenker1978} on a 4-knot spline basis for 23 probabilities, with monotone rearrangement to avoid crossing \citep{chernozhukov2010}. All were fitted by survey-weighted pseudo-likelihood or weighted check loss.
+
+\textbf{Experiments.} E1: reproduction of the published US table (13 ages $\times$ 7 percentiles). E2: in-sample and out-of-fold calibration with 5 folds formed from whole primary sampling units (unique cycle $\times$ stratum $\times$ PSU). E9: calibration of the published table itself, interpolated linearly between ages. E3: European Q, CKD-EPI 2021 and a scaled young-age Q (labels follow the repository; there is no E4). E5: healthy-definition variants (each criterion dropped; current smoking only; pregnant women excluded; complete criteria; 2001--2006 excluded). E6: Rao-Wu rescaling bootstrap \citep{rao1988} of PSUs within strata (strata codes are unique across cycles; 500 replicates). E7: share of all adults flagged as low under KDIGO, age-adapted thresholds and each model's 2.5th percentile. E8: 2001--2010 versus 2011--2020. Seeds are fixed; all numbers below come from the repository's \texttt{results/*.json}. Units are ml/min/1.73\,m$^2$ throughout.
+
+\section{Results}
+The healthy sample had 9,613 adults (4,095 men, 5,518 women), 128 more than the paper (1.3\%).
+
+\begin{table}[h]
+\centering\small
+\caption{Reproduction (E1) and out-of-fold calibration (E2). MAD: mean absolute difference from the published table (ml/min/1.73\,m$^2$; maximum in brackets). Calibration: weighted \% of healthy people below the fitted 2.5th / 5th / 50th percentile (ideal 2.5 / 5 / 50).}
+\begin{tabular}{lcccc}
+\toprule
+ & \multicolumn{2}{c}{MAD vs published (max)} & \multicolumn{2}{c}{Below 2.5th / 5th / 50th (\%)}\\
+Model & Men & Women & Men & Women\\
+\midrule
+Normal & 0.69 (2.21) & 0.96 (3.16) & 4.51 / 8.58 / 40.96 & 4.33 / 7.63 / 41.43\\
+LMS/BCCG (constant power) & 3.12 (11.04) & 2.75 (7.84) & 2.17 / 5.84 / 45.62 & 2.14 / 5.58 / 44.57\\
+Quantile regression & 3.34 (7.79) & 3.60 (8.73) & 2.58 / 5.03 / 49.93 & 2.68 / 4.95 / 50.07\\
+Published table (E9, in-sample) & -- & -- & 4.56 / 7.86 / 40.64 & 4.22 / 7.87 / 41.30\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Reproduction and calibration.} The weighted normal model reproduced the published values closely (Table~1); the source paper does not state its distribution family in the main text, so we do not claim that the authors used a normal model. EKFC eGFR in healthy adults is left-skewed, partly because of the equation's two-slope form, so the normal median lies at the mean and its lower percentiles are too high. The published table showed the same miscalibration when applied to our sample. Our LMS fit was misspecified (Box-Cox power about 3.9 in men and 3.2 in women; about 45\% below its median) and is not shipped. The normal model is also off in the upper tail (95.4\% of men and 95.3\% of women below its 90th percentile, out of fold). Quantile regression was calibrated overall, but not in every age band (60--79 years: 86.6\% of men below its fitted 90th percentile). The LMS misfit probably reflects the sharp mode created by the EKFC kink near $S_{cr}=Q$, which a constant Box-Cox power cannot capture; an age-varying power or a heavier-tailed family was not tried.
+
+\textbf{Uncertainty and stability.} With 500 bootstrap replicates, the 95\% interval of the 2.5th percentile at age 79 was 47.0--53.7 (normal) and 41.7--54.2 (quantile regression) in men and 42.0--48.6 and 32.2--45.1 in women. The split by era changed the normal-model percentiles by at most 2.5 (men) and 1.8 (women), but quantile-regression tails for women aged 70--79 by up to 14.0, and women's median at ages 40--50 by 3.1--3.7. Healthy-definition variants moved the age-50 percentiles by at most 1.2.
+
+\textbf{Equation choice.} For men aged 50, median eGFR (quantile regression) was 97.3 with EKFC (US Q), 89.7 with EKFC (European Q) and 95.5 with CKD-EPI 2021. At age 20 it was 99.7, 107.6 with a young-age Q scaled to the US adult Q, and 120.4 with CKD-EPI 2021: curves below age 26 depend on how Q is extended.
+
+\textbf{Application (E7).} Among all adults aged 60--79, eGFR $<$60 flagged 15.8\% of men and 22.9\% of women, age-adapted thresholds 6.2\% and 10.4\%, and the 2.5th percentile 12.27\% / 12.31\% (normal) or 10.1\% / 6.2\% (quantile regression); the misfit LMS would give 5.0\% / 6.0\%.
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.98\linewidth]{reference_curves.png}\\[4pt]
+\includegraphics[width=0.98\linewidth]{calibration.png}
+\caption{Top: survey-weighted reference curves (EKFC, US Q) with the published values. Bottom: out-of-fold calibration by model.}
+\end{figure}
+
+\section{Software}
+\texttt{egfrref} is a Python package (Python 3.10--3.12; NumPy, SciPy, pandas; MIT licence) installed with \texttt{pip install git+https://github.com/Decadentry/egfrref}. The command line offers \texttt{egfr} (EKFC or CKD-EPI 2021), \texttt{percentile} (where an eGFR falls in the bundled reference, refusing ages outside 20--79), \texttt{table} and \texttt{fit} (reference curves from a user's own CSV with optional weights). For example, \texttt{egfrref percentile --egfr 70 --age 55 --sex F} reports percentile 9.9. Thirty-four tests cover the equations (hand calculations), model inverses, the health-criteria rules and CLI errors, and run in continuous integration on Python 3.10--3.12. R \texttt{gamlss} \citep{rigby2005} provides general centile modelling; \texttt{egfrref} instead bundles the eGFR equations, an NHANES health-criteria loader, survey bootstrap and calibration checks in one tested package, so the whole re-analysis can be rerun from public files.
+
+\section{Limitations}
+Our health criteria are an operationalisation of the paper's text, and the sample differs by 1.3\%. Data are cross-sectional with single creatinine values and no measured GFR. Hypertension and diabetes are self-reported. Pregnant women are kept in the primary sample. The oldest healthy group is small (264 aged 70--79). European reference values could not be re-analysed. The tool is for research and education only and is not a medical device.
+
+\section{Availability}
+Code (MIT): \url{https://github.com/Decadentry/egfrref}; software DOI \href{https://doi.org/10.5281/zenodo.XXXXXXX}{10.5281/zenodo.XXXXXXX}. Run \texttt{scripts/download\_nhanes.py} then \texttt{experiments/run\_all.py} (about 20 minutes on two CPU cores). The tool follows the design of Astley et al.\ \citep{astley2026}, who are not involved in this work.
+
+\bibliographystyle{unsrtnat}
+\bibliography{refs}
+\end{document}

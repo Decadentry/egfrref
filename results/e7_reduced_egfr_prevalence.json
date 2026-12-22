@@ -1,0 +1,86 @@
+{
+ "M": {
+  "20-39": {
+   "n": 7568,
+   "kdigo_lt60": 0.32,
+   "categorical_age_adapted": 2.17,
+   "below_p2.5_normal": 3.66,
+   "below_p2.5_lms": 1.85,
+   "below_p2.5_qr": 2.58,
+   "below_p5_qr": 4.57,
+   "below_p5_normal": 7.34
+  },
+  "40-59": {
+   "n": 7535,
+   "kdigo_lt60": 1.26,
+   "categorical_age_adapted": 1.26,
+   "below_p2.5_normal": 5.97,
+   "below_p2.5_lms": 3.71,
+   "below_p2.5_qr": 3.43,
+   "below_p5_qr": 5.8,
+   "below_p5_normal": 9.67
+  },
+  "60-79": {
+   "n": 6492,
+   "kdigo_lt60": 15.79,
+   "categorical_age_adapted": 6.21,
+   "below_p2.5_normal": 12.27,
+   "below_p2.5_lms": 5.02,
+   "below_p2.5_qr": 10.06,
+   "below_p5_qr": 13.48,
+   "below_p5_normal": 15.47
+  },
+  "20-79": {
+   "n": 21595,
+   "kdigo_lt60": 3.95,
+   "categorical_age_adapted": 2.66,
+   "below_p2.5_normal": 6.4,
+   "below_p2.5_lms": 3.26,
+   "below_p2.5_qr": 4.5,
+   "below_p5_qr": 6.94,
+   "below_p5_normal": 9.98
+  }
+ },
+ "F": {
+  "20-39": {
+   "n": 8635,
+   "kdigo_lt60": 0.3,
+   "categorical_age_adapted": 2.24,
+   "below_p2.5_normal": 4.51,
+   "below_p2.5_lms": 2.48,
+   "below_p2.5_qr": 2.61,
+   "below_p5_qr": 5.29,
+   "below_p5_normal": 7.97
+  },
+  "40-59": {
+   "n": 7981,
+   "kdigo_lt60": 2.58,
+   "categorical_age_adapted": 2.58,
+   "below_p2.5_normal": 5.96,
+   "below_p2.5_lms": 3.36,
+   "below_p2.5_qr": 4.35,
+   "below_p5_qr": 7.19,
+   "below_p5_normal": 8.93
+  },
+  "60-79": {
+   "n": 6380,
+   "kdigo_lt60": 22.92,
+   "categorical_age_adapted": 10.36,
+   "below_p2.5_normal": 12.31,
+   "below_p2.5_lms": 6.02,
+   "below_p2.5_qr": 6.21,
+   "below_p5_qr": 13.59,
+   "below_p5_normal": 16.46
+  },
+  "20-79": {
+   "n": 22996,
+   "kdigo_lt60": 6.4,
+   "categorical_age_adapted": 4.24,
+   "below_p2.5_normal": 6.87,
+   "below_p2.5_lms": 3.64,
+   "below_p2.5_qr": 4.12,
+   "below_p5_qr": 7.94,
+   "below_p5_normal": 10.3
+  }
+ }
+}

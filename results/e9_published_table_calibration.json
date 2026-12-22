@@ -1,0 +1,65 @@
+{
+ "method": "published Table 3 values interpolated linearly between tabulated ages; weighted share of our healthy sample below each value (in-sample; table rounded to integers)",
+ "results": {
+  "M": {
+   "2.5": {
+    "below_pct": 4.56,
+    "at_or_below_pct": 4.56
+   },
+   "5": {
+    "below_pct": 7.86,
+    "at_or_below_pct": 7.86
+   },
+   "10": {
+    "below_pct": 12.4,
+    "at_or_below_pct": 12.4
+   },
+   "50": {
+    "below_pct": 40.64,
+    "at_or_below_pct": 40.64
+   },
+   "90": {
+    "below_pct": 95.38,
+    "at_or_below_pct": 95.38
+   },
+   "95": {
+    "below_pct": 98.84,
+    "at_or_below_pct": 98.84
+   },
+   "97.5": {
+    "below_pct": 99.74,
+    "at_or_below_pct": 99.74
+   }
+  },
+  "F": {
+   "2.5": {
+    "below_pct": 4.22,
+    "at_or_below_pct": 4.22
+   },
+   "5": {
+    "below_pct": 7.87,
+    "at_or_below_pct": 7.87
+   },
+   "10": {
+    "below_pct": 13.13,
+    "at_or_below_pct": 13.13
+   },
+   "50": {
+    "below_pct": 41.3,
+    "at_or_below_pct": 41.3
+   },
+   "90": {
+    "below_pct": 94.93,
+    "at_or_below_pct": 94.93
+   },
+   "95": {
+    "below_pct": 98.8,
+    "at_or_below_pct": 98.8
+   },
+   "97.5": {
+    "below_pct": 99.27,
+    "at_or_below_pct": 99.27
+   }
+  }
+ }
+}

@@ -1,0 +1,46 @@
+{
+ "n_examined_20_79_with_creatinine": 44591,
+ "n_excluded_3plus_missing": 41,
+ "n_healthy": 9613,
+ "n_healthy_men": 4095,
+ "n_healthy_women": 5518,
+ "paper_n_healthy": 9485,
+ "paper_n_men": 4042,
+ "paper_n_women": 5443,
+ "weighted_pct_healthy": 22.78,
+ "weighted_prevalence_pct": {
+  "mi": 2.94,
+  "angina": 2.05,
+  "heart_failure": 2.02,
+  "chd": 3.04,
+  "hypertension": 29.56,
+  "stroke": 2.41,
+  "cancer": 8.66,
+  "diabetes": 8.87,
+  "kidney": 2.29,
+  "obesity": 36.07,
+  "smoking": 45.84,
+  "albuminuria": 8.54,
+  "lipid_or_glycoside_med": 16.01,
+  "acei_arb": 15.8
+ },
+ "n_by_cycle": {
+  "B": 1022,
+  "C": 853,
+  "D": 888,
+  "E": 988,
+  "F": 1125,
+  "G": 1098,
+  "H": 1105,
+  "I": 1087,
+  "P": 1447
+ },
+ "n_by_age_band": {
+  "20-29": 3247,
+  "30-39": 2464,
+  "40-49": 1936,
+  "50-59": 1073,
+  "60-69": 629,
+  "70-79": 264
+ }
+}

@@ -1,0 +1,9 @@
+{
+  "upload_type": "software",
+  "title": "egfrref: open eGFR equations and survey-weighted eGFR reference percentiles from NHANES",
+  "description": "Open EKFC and CKD-EPI 2021 eGFR equations and survey-weighted age- and sex-specific eGFR reference percentiles for healthy US adults (NHANES 2001 to March 2020), with an independent re-analysis of Astley et al. (Clin J Am Soc Nephrol 2026): reproduction of the published US table, out-of-fold calibration, LMS/normal vs quantile regression, PSU bootstrap, equation and Q sensitivity. Research and education use only; not a medical device.",
+  "creators": [{"name": "Boustani Hezarani, Hossein", "affiliation": "Decadentry", "orcid": "0009-0007-8481-0498"}],
+  "license": "MIT",
+  "keywords": ["eGFR", "kidney function", "reference values", "NHANES", "EKFC", "CKD-EPI", "quantile regression", "LMS"],
+  "related_identifiers": [{"identifier": "10.2215/CJN.0000000956", "relation": "isDerivedFrom", "scheme": "doi", "resource_type": "publication-article"}]
+}

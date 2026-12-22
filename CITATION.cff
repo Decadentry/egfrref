@@ -1,0 +1,27 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it and the source paper."
+title: "egfrref: open eGFR equations and survey-weighted eGFR reference percentiles from NHANES"
+version: 1.0.0
+date-released: 2026-12-22
+license: MIT
+repository-code: "https://github.com/Decadentry/egfrref"
+authors:
+  - family-names: "Boustani Hezarani"
+    given-names: "Hossein"
+    orcid: "https://orcid.org/0009-0007-8481-0498"
+    affiliation: "Decadentry"
+keywords: [eGFR, kidney function, reference values, NHANES, EKFC, CKD-EPI, quantile regression, LMS]
+references:
+  - type: article
+    title: "Comparing Age- and Sex-Specific Reference Values of eGFR between the United States and Europe"
+    authors:
+      - family-names: "Astley"
+        given-names: "Megan E."
+      - name: "et al."
+    journal: "Clinical Journal of the American Society of Nephrology"
+    year: 2026
+    volume: 21
+    issue: 11
+    start: 2051
+    end: 2061
+    doi: "10.2215/CJN.0000000956"

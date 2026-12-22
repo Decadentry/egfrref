@@ -1,0 +1,92 @@
+\begin{thebibliography}{10}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[{Kidney Disease: Improving Global Outcomes (KDIGO) CKD Work
+  Group}(2024)]{kdigo2024}
+{Kidney Disease: Improving Global Outcomes (KDIGO) CKD Work Group}.
+\newblock {KDIGO} 2024 clinical practice guideline for the evaluation and
+  management of chronic kidney disease.
+\newblock \emph{Kidney International}, 105\penalty0 (4S):\penalty0 S117--S314,
+  2024.
+\newblock \doi{10.1016/j.kint.2023.10.018}.
+
+\bibitem[Delanaye et~al.(2019)Delanaye, Jager, B{\"o}kenkamp, Christensson,
+  et~al.]{delanaye2019}
+Pierre Delanaye, Kitty~J. Jager, Arend B{\"o}kenkamp, Anders Christensson,
+  et~al.
+\newblock {CKD}: A call for an age-adapted definition.
+\newblock \emph{Journal of the American Society of Nephrology}, 30\penalty0
+  (10):\penalty0 1785--1805, 2019.
+\newblock \doi{10.1681/ASN.2019030238}.
+
+\bibitem[Astley et~al.(2026)Astley, Ortiz, Hallan, Gambaro, Carrero,
+  et~al.]{astley2026}
+Megan~E. Astley, Alberto Ortiz, Stein~I. Hallan, Giovanni Gambaro, Juan~J.
+  Carrero, et~al.
+\newblock Comparing age- and sex-specific reference values of {eGFR} between
+  the {United States} and {Europe}.
+\newblock \emph{Clinical Journal of the American Society of Nephrology},
+  21\penalty0 (11):\penalty0 2051--2061, 2026.
+\newblock \doi{10.2215/CJN.0000000956}.
+
+\bibitem[Pottel et~al.(2021)Pottel, Bj{\"o}rk, Courbebaisse, Couzi, Ebert,
+  et~al.]{pottel2021}
+Hans Pottel, Jonas Bj{\"o}rk, Marie Courbebaisse, Lionel Couzi, Natalie Ebert,
+  et~al.
+\newblock Development and validation of a modified full age spectrum
+  creatinine-based equation to estimate glomerular filtration rate: A
+  cross-sectional analysis of pooled data.
+\newblock \emph{Annals of Internal Medicine}, 174\penalty0 (2):\penalty0
+  183--191, 2021.
+\newblock \doi{10.7326/M20-4366}.
+
+\bibitem[Inker et~al.(2021)Inker, Eneanya, Coresh, Tighiouart, Wang,
+  et~al.]{inker2021}
+Lesley~A. Inker, Nwamaka~D. Eneanya, Josef Coresh, Hocine Tighiouart, Dan Wang,
+  et~al.
+\newblock New creatinine- and cystatin {C}-based equations to estimate {GFR}
+  without race.
+\newblock \emph{New England Journal of Medicine}, 385\penalty0 (19):\penalty0
+  1737--1749, 2021.
+\newblock \doi{10.1056/NEJMoa2102953}.
+
+\bibitem[Cole and Green(1992)]{cole1992}
+Tim~J. Cole and Peter~J. Green.
+\newblock Smoothing reference centile curves: the {LMS} method and penalized
+  likelihood.
+\newblock \emph{Statistics in Medicine}, 11\penalty0 (10):\penalty0 1305--1319,
+  1992.
+\newblock \doi{10.1002/sim.4780111005}.
+
+\bibitem[Rigby and Stasinopoulos(2005)]{rigby2005}
+Robert~A. Rigby and D.~Mikis Stasinopoulos.
+\newblock Generalized additive models for location, scale and shape.
+\newblock \emph{Journal of the Royal Statistical Society Series C}, 54\penalty0
+  (3):\penalty0 507--554, 2005.
+\newblock \doi{10.1111/j.1467-9876.2005.00510.x}.
+
+\bibitem[Koenker and Bassett(1978)]{koenker1978}
+Roger Koenker and Gilbert Bassett.
+\newblock Regression quantiles.
+\newblock \emph{Econometrica}, 46\penalty0 (1):\penalty0 33--50, 1978.
+\newblock \doi{10.2307/1913643}.
+
+\bibitem[Chernozhukov et~al.(2010)Chernozhukov, Fern{\'a}ndez-Val, and
+  Galichon]{chernozhukov2010}
+Victor Chernozhukov, Iv{\'a}n Fern{\'a}ndez-Val, and Alfred Galichon.
+\newblock Quantile and probability curves without crossing.
+\newblock \emph{Econometrica}, 78\penalty0 (3):\penalty0 1093--1125, 2010.
+\newblock \doi{10.3982/ECTA7880}.
+
+\bibitem[Rao and Wu(1988)]{rao1988}
+J.~N.~K. Rao and C.~F.~J. Wu.
+\newblock Resampling inference with complex survey data.
+\newblock \emph{Journal of the American Statistical Association}, 83\penalty0
+  (401):\penalty0 231--241, 1988.
+\newblock \doi{10.1080/01621459.1988.10478591}.
+
+\end{thebibliography}

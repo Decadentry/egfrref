@@ -1,0 +1,41 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "egfrref"
+version = "1.0.0"
+description = "Open EKFC/CKD-EPI eGFR equations and survey-weighted age- and sex-specific eGFR reference percentiles from NHANES (research and education use only)"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{name = "Hossein Boustani Hezarani"}]
+requires-python = ">=3.10"
+dependencies = ["numpy>=1.23", "scipy>=1.10", "pandas>=1.5"]
+keywords = ["eGFR", "kidney function", "reference values", "NHANES", "EKFC", "GAMLSS", "quantile regression"]
+classifiers = ["Programming Language :: Python :: 3", "Programming Language :: Python :: 3.10",
+               "Programming Language :: Python :: 3.11", "Programming Language :: Python :: 3.12",
+               "Intended Audience :: Science/Research", "Topic :: Scientific/Engineering :: Medical Science Apps."]
+
+[project.optional-dependencies]
+dev = ["pytest>=7", "ruff>=0.4"]
+plots = ["matplotlib>=3.6"]
+
+[project.scripts]
+egfrref = "egfrref.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/Decadentry/egfrref"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+egfrref = ["data/*.json"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
