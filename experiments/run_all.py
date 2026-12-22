@@ -1,6 +1,6 @@
 """All egfrref experiments on NHANES 2001-March 2020 (run scripts/download_nhanes.py first).
 
-Writes results/*.json and src/egfrref/data/nhanes_reference.json. Fixed seeds; CPU only.
+Writes results/*.json and src/egfrref/bundled/nhanes_reference.json. Fixed seeds; CPU only.
 Usage: python experiments/run_all.py [--boot 500] [--raw data/raw]
 """
 
@@ -247,8 +247,8 @@ def main() -> int:
                              "these data and is reported in results/ only, not bundled.",
               "age_range": [20, 79], "equation": "ekfc_cr q=us young=published",
               "models": {sex: {k: v for k, v in ref_models[sex].items() if k != "lms"} for sex in ref_models}}
-    Path("src/egfrref/data").mkdir(parents=True, exist_ok=True)
-    json.dump(bundle, open("src/egfrref/data/nhanes_reference.json", "w"))
+    Path("src/egfrref/bundled").mkdir(parents=True, exist_ok=True)
+    json.dump(bundle, open("src/egfrref/bundled/nhanes_reference.json", "w"))
     json.dump({"seconds": round(time.time() - t0)}, open(OUT / "runtime.json", "w"))
     print("done", round(time.time() - t0), "s")
     return 0

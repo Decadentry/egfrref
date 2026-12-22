@@ -32,7 +32,7 @@ def load_reference(path: str | None = None) -> dict:
         except (OSError, json.JSONDecodeError) as exc:
             raise SystemExit(f"error: cannot read reference file {path!r}: {exc}") from exc
     else:
-        with resources.files("egfrref").joinpath("data/nhanes_reference.json").open() as f:
+        with resources.files("egfrref").joinpath("bundled/nhanes_reference.json").open() as f:
             ref = json.load(f)
     if not isinstance(ref, dict) or not isinstance(ref.get("models"), dict):
         raise SystemExit("error: reference file has no 'models' section")

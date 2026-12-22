@@ -30,7 +30,7 @@ ekfc_cr(0.9, 55, "F", q="eu")       # EKFC, European Q (0.90/0.70 mg/dL)
 ckdepi2021_cr(0.9, 55, "F")         # CKD-EPI 2021 race-free creatinine equation
 ```
 
-The bundled reference (`src/egfrref/data/nhanes_reference.json`) holds two models per sex:
+The bundled reference (`src/egfrref/bundled/nhanes_reference.json`) holds two models per sex:
 `qr` (weighted spline quantile regression on 23 probabilities, default) and `normal` (a normal
 distribution with age-varying mean and SD, i.e. LMS with the Box-Cox power fixed at 1). An LMS/BCCG
 fit with a constant Box-Cox power was also run but misfits these data (see results) and is not bundled.
